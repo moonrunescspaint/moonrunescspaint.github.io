@@ -281,8 +281,11 @@ function comments(commentBoxes) {
 
     const comments = document.querySelectorAll('.commentBox')
     const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
+    
 
-    commentIndicators(comments)
+}
+
+function commentContents(comments) {
 
     for (let i = 0; i < comments.length; i++) {
         const commentBox = comments[i];
@@ -290,90 +293,18 @@ function comments(commentBoxes) {
         const commentContent = commentBox.querySelector('blockquote.postMessage');
         const lines = commentContent.innerText.split("\n");
         commentContent.textContent = ''
-
         
         for (let j = 0; j < lines.length; j++) {
 
             const line = lines[j];
-            const replyId = line.slice(2).trim()
-
-            backlinks(line, posterId, replyId, postNums)
 
             if (j != 0) {
                 commentContent.append(document.createElement('br'))
-            }
-
-            if (line.startsWith('>>') && posterId) {
-                const replyLink = document.createElement('a');
-                replyLink.className = 'quoteLink';
-                replyLink.href = `#p${replyId}`;
-                replyLink.append(line);
-                commentContent.append(replyLink);
-            } else if (line.startsWith('>')) {
-                const quoteText = document.createElement('span')
-                quoteText.className = 'greentext'
-                quoteText.textContent = line
-                quoteText.style.color = '#789922'
-                commentContent.append(quoteText)
-            } else {
-               commentContent.append(line) 
+                commentContent.append(line) 
+    
             }
         }
     }
-}
-
-function backlinks(line, posterId, replyId, postNums){
-
-    if (line.includes(replyId) && replyId == postNums) {
-        console.log(true)
-    }
-
-    
-}
-
-function commentIndicators(comments) {
-    
-    const firstComment = comments[0]
-
-    const commentHeart = Object.assign(document.createElement('img'), {
-        src: 'https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/firstcomment.png',
-        className: 'commentHeart',
-        title: 'First Commentor!',
-        imageSmoothingEnabled: false
-    });
-    
-        if (firstComment) {
-            firstComment.classList.add('firstComment');
-
-            const firstCommentInfo = document.querySelector('span.u')
-            firstCommentInfo.append(commentHeart)
-        }
-
-
-    //To indicate the latest comment.
-    const recentComment = comments[comments.length - 1]
-        if (recentComment) {
-            recentComment.classList.add('recent');
-        }
-
-
-    //For appending a reply id of a comment to the form — so that a user can reply to that post with the corresponding id.
-    const postNumsId = document.querySelectorAll('span.postNum');
-    const form = document.getElementById('formArea');
-
-    postNumsId.forEach(post => {
-        post.addEventListener('click', () => {
-        form.value += `>>${post.textContent}\n`;
-        });
-    });
-
-}
-
-function removeRecent() {
-  const recentComment = document.querySelector("div.commentBox.recent");
-  recentComment.classList.remove("recent");
-  recentComment.style.boxShadow = 'none'
-
 }
 
 //Page autoreload for commments.
@@ -429,3 +360,15 @@ function handleSuccess(token) {
     });    
 });
 
+function formReply(comment) {
+    const postNumsId = document.querySelectorAll('span.postNum');
+    console.log(postNumsId);
+    const form = document.getElementById('formArea');
+
+    /*postNumsId.forEach(post => {
+        post.addEventListener('click', () => {
+            console.log("click")
+            form.value += `>>${post.textContent}\n`;
+        });
+    });*/
+}
