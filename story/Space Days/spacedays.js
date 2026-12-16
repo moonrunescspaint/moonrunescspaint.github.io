@@ -110,13 +110,7 @@ async function fetchData() {
 
     try {
 
-        const response = await fetch("https://mspfa.com/", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: new URLSearchParams({ do: "story", s: 56284 }),
-        });
+        const response = await fetch("/JSON/SD.json");
 
         if (!response.ok) {
             throw new Error("Error Lol");
