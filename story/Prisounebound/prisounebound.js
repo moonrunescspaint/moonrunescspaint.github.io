@@ -165,6 +165,24 @@ const gamelinks = document.getElementById('gamelinks');
             }
         }
 
+        document.addEventListener('keydown', function(event) {
+
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+
+            let currentPage = parseInt(params.get('p')) || 1;
+            
+            if (event.key === 'ArrowRight') {
+                let newPage = currentPage + 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            } else if (event.key === 'ArrowLeft' && currentPage != 1){
+                let newPage = currentPage - 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            }
+        });
+
         function save() {
           let url=window.location.href;
           const dataname=document.title+" Save Data"
@@ -207,6 +225,7 @@ const gamelinks = document.getElementById('gamelinks');
                 window.alert("There is no save data.");
             }
         }
+        
 
 async function renderPage(pages, commentBoxes, commands) {
 
@@ -254,7 +273,6 @@ async function renderPage(pages, commentBoxes, commands) {
         pageBody = page.b.replaceAll("ʚʘ͜͡))❨", `<span class="fish">ʚʘ͜͡))❨</span>`)
     }
 
-
     const content = document.createElement('span');
     const contentId = document.getElementById("content");
     contentId.appendChild(content);
@@ -281,6 +299,7 @@ async function renderPage(pages, commentBoxes, commands) {
     comments(commentBoxes)
 
 }
+
 
 function comments(commentBoxes) {
     
