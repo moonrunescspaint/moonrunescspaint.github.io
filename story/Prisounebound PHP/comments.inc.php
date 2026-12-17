@@ -4,7 +4,12 @@ function setComments($conn) {
 
     if (isset($_POST['commentSubmit'])) {
         
-        $disallowedUsers = ["Moonrunes", "moonrunes", "Tridesert", "tridesert"];
+        $disallowedUsers = [
+            "Moonrunes", 
+            "moonrunes", 
+            "Tridesert", 
+            "tridesert"
+            ];
         
         if (empty($uid = $_POST['uid'])) {
 
@@ -66,6 +71,20 @@ function getComments($conn) {
     } else {
 
         while ($row = $result->fetch_assoc()) {
+
+                $quoteReplyRegex = '/>>([0-9]+)/';
+                $processedText = preg_replace_callback($quoteReplyRegex, function ($matches) {
+                $referencedId = $matches[1];
+                $safeId = htmlspecialchars($referencedId);
+                    return '<a class="quotelink reply-link" href="#p' . $safeId . '">&gt;&gt;' . $safeId . '</a>';
+                }, $row['message']);
+
+                $greenTextEmbed = '/^>(?!>)(?=\S)[^\r\n]*/m';
+                $processedText = preg_replace_callback($greenTextEmbed, function ($matches) {
+                $safeLine = htmlspecialchars($matches[0]);
+                    return '<span class="greentext">' . $safeLine . '</span>';
+                }, $processedText);
+
                 echo "<div class='commentBox'>";
                     echo "<div id=".$row['uniqid'].".postInfo>";
                         echo "<div class='username'>";
@@ -84,16 +103,11 @@ function getComments($conn) {
                     echo "<span class='postNum' title='Reply to this post'>";
                         echo $row['uniqid'];
                     echo "</span>";
-                    //echo "<div id='bl_".$row['replies']."'class='backLinks'>";
-                    //    echo "<a class='backLink' href='#p".$row['replies']."'>";
-                    //        echo '>>' . $row['replies'];
-                    //    echo "</a>";
-                    //echo "</div>";
                     echo "</a>";
                     echo "</div>";
                     echo "<div class='commentContent'>";
                         echo "<blockquote class='postMessage'>";
-                            echo nl2br(htmlspecialchars($row['message']));
+                            echo nl2br($processedText);
                         echo "</blockquote>";
                     echo "</div>";
                 echo "</div>";

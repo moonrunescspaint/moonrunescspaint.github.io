@@ -108,7 +108,6 @@ function parseBBCode(code) {
 async function fetchData() {
 
     try {
-
         const response = await fetch("https://mspfa.com/", {
             method: "POST",
             headers: {
@@ -116,7 +115,6 @@ async function fetchData() {
             },
             body: new URLSearchParams({ do: "story", s: 54371 }),
         });
-
         if (!response.ok) {
             throw new Error("Error Lol");
         }
@@ -125,7 +123,6 @@ async function fetchData() {
         const story = await response.json();
         const pages = story.p
         renderPage(pages);
-
     }
     catch (error) {
         console.error(error);
@@ -211,7 +208,7 @@ const gamelinks = document.getElementById('gamelinks');
         }
     }
 
-async function renderPage(pages, commentBoxes, commands) {
+async function renderPage(pages) {
 
     console.log(`This website was made possible by the helping hand of Grant Gryczan, SeymourSchlong, and other helpful contributors!\n\nThank you to the inspiration of MSPFA to make all of this become reality.\n\nAnd thank you, dear readers, for getting us to where we are now!`)
 
@@ -248,8 +245,6 @@ async function renderPage(pages, commentBoxes, commands) {
 
     fish(pageBody);
 
-
-
     if(nextPage !== undefined) {
         const div = document.querySelector('.links');
         div.className = "links";
@@ -260,7 +255,6 @@ async function renderPage(pages, commentBoxes, commands) {
         div.append(link);
     }
 
-    
     const gamelinks = document.querySelector('.gamelinks');
     const startOver = Object.assign(document.createElement('a'), {
         href: 'prisounebound.php?p=1',
@@ -274,40 +268,57 @@ async function renderPage(pages, commentBoxes, commands) {
         gamelinks.append(startOver);
     }
 
-    comments(commentBoxes)
+    commentIndicators();
 }
 
-function comments(commentBoxes) {
+function commentIndicators() {
 
     const comments = document.querySelectorAll('.commentBox')
     const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
-    
+    const firstComment = comments[0]
+    const commentHeart = Object.assign(document.createElement('img'), {
+        src: 'https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/firstcomment.png',
+        className: 'commentHeart',
+        title: 'First Commentor!',
+        imageSmoothingEnabled: false
+    });
+        if (firstComment) {
+            firstComment.classList.add('firstComment');
+            const firstCommentInfo = document.querySelector('span.u');
+            firstCommentInfo.append(commentHeart);
+        }
+    const recentComment = comments[comments.length - 1]
+        if (recentComment) {
+            recentComment.classList.add('recent');
+        }
 
-}
+    const postNumsId = document.querySelectorAll('span.postNum');
+    const form = document.getElementById('formArea');
 
-function commentContents(comments) {
+    postNumsId.forEach(post => {
+        post.addEventListener('click', () => {
+        form.value += `>>${post.textContent}\n`;
+        });
+    });
 
     for (let i = 0; i < comments.length; i++) {
         const commentBox = comments[i];
-        const posterId = postNums[i]
         const commentContent = commentBox.querySelector('blockquote.postMessage');
         const lines = commentContent.innerText.split("\n");
-        commentContent.textContent = ''
         
-        for (let j = 0; j < lines.length; j++) {
-
-            const line = lines[j];
-
-            if (j != 0) {
-                commentContent.append(document.createElement('br'))
-                commentContent.append(line) 
-    
+        lines.forEach(line => {
+            if (line.startsWith('>') && !line.startsWith('>>')) {
+                const greenSpan = document.createElement('span');
+                greenSpan.className = 'greentext';
+                greenSpan.textContent = line;
+                console.log(greenSpan)
+            } else {
+                return
             }
-        }
+        });
     }
 }
 
-//Page autoreload for commments.
 let reloading;
 
 function checkReloading() {
@@ -327,8 +338,7 @@ function toggleAutoRefresh(cb) {
     }
 }
 
-function fish(pageBody) {
-    
+function fish(pageBody) {  
     if (!pageBody.includes("ʚʘ͜͡))❨")) {
        console.log("No ʚʘ͜͡))❨, Sorry Junicefan");
     } else {
@@ -359,16 +369,3 @@ function handleSuccess(token) {
           callback: handleSuccess, 
     });    
 });
-
-function formReply(comment) {
-    const postNumsId = document.querySelectorAll('span.postNum');
-    console.log(postNumsId);
-    const form = document.getElementById('formArea');
-
-    /*postNumsId.forEach(post => {
-        post.addEventListener('click', () => {
-            console.log("click")
-            form.value += `>>${post.textContent}\n`;
-        });
-    });*/
-}

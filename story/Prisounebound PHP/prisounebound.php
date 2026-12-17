@@ -23,7 +23,6 @@
           window.history.replaceState( null, null, window.location.href );
       }
     </script>
-    <script src ='prisounebound.js'></script>
 
     <!-- Meta Properties  -->
     <meta property="og:type" content="website">
@@ -114,7 +113,6 @@
   <script>
     
         const infoButton = document.getElementById('info')
-        console.log(infoButton)
         infoButton.addEventListener('click', () => {
             window.alert(`Welcome to the alpha version of CSPA's comment system! Please read the Rules page before posting.\n 
 
@@ -124,6 +122,7 @@
             -Floating comment form\n\n\
             `)
         });
-  </script>    
+  </script>
+  <script src ='prisounebound.js'></script>    
   </body>
 </html>

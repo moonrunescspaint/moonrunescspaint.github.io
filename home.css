@@ -156,6 +156,8 @@ body{
 #newsBox {
     background-color: #332a2a;
     margin: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
     max-width: 940px;
     display: block;
 }
@@ -221,7 +223,7 @@ body{
     font-size: 12px;
     color: white;
     padding: 10px 10px;
-    margin-bottom: 10px;
+    margin: 10px;
 }
 
 span.foot {
