@@ -153,8 +153,6 @@ async function fetchData(){
                 more.textContent = "Read more..."
                 newsDiv.append(more)
                 
-            } else {
-                
             }
         }
         
