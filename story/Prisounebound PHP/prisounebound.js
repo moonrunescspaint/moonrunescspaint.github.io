@@ -105,16 +105,15 @@ function parseBBCode(code) {
     return e;
 }
 
+
+
+
 async function fetchData() {
 
     try {
-        const response = await fetch("https://mspfa.com/", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: new URLSearchParams({ do: "story", s: 54371 }),
-        });
+
+        const response = await fetch("/JSON/PB.json");
+
         if (!response.ok) {
             throw new Error("Error Lol");
         }
@@ -123,30 +122,50 @@ async function fetchData() {
         const story = await response.json();
         const pages = story.p
         renderPage(pages);
+
     }
     catch (error) {
         console.error(error);
     }
 
 }
-       
+
 const gamelinks = document.getElementById('gamelinks');
 
-    gamelinks.addEventListener('click', function(link) {
-        if(link.target.id=='savegame') {
-            save();
-        } else if(link.target.id=='loadgame') {
-            load();
-        } else if(link.target.id=='deletegame') {
-            del();
-        } else if(link.target.id=='goBack') {
-            goBack();
-        } else if(link.target.id=='storyLog') {
-            storyLog();
+        gamelinks.addEventListener('click', function(link) {
+            if(link.target.id=='savegame') {
+                save();
+            } else if(link.target.id=='loadgame') {
+                load();
+            } else if(link.target.id=='deletegame') {
+                del();
+            } else if(link.target.id=='goBack') {
+                goBack();
+            } else if(link.target.id=='storyLog') {
+                storyLog();
+            }
+        });
+        
+        function storyLog() {
+            window.location = `PBLog.html`
         }
-    });
 
-    document.addEventListener('keydown', function(event) {
+        function goBack() {
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+
+            let currentPage = parseInt(params.get('p')) || 1;
+            
+            if (currentPage > 1) {
+                let newPage = currentPage - 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            } else {
+                console.log("Cannot Go Back.")
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
 
             const url = new URL(window.location.href);
             const params = new URLSearchParams(url.search);
@@ -163,70 +182,52 @@ const gamelinks = document.getElementById('gamelinks');
                 window.location.search = params.toString();
             }
         });
-    
-    function storyLog() {
-        window.location = `PBLog.html`
-    }
 
-    function goBack() {
-        const url = new URL(window.location.href);
-        const params = new URLSearchParams(url.search);
+        function save() {
+          let url=window.location.href;
+          const dataname=document.title+" Save Data"
+          const savepage=localStorage.setItem(dataname,url);
 
-        let currentPage = parseInt(params.get('p')) || 1;
+          if(typeof (Storage)!=="undefined") {
+            console.log("Saving Data");
+            savepage;
+            window.alert("Page saved!");
+          } else {
+            console.log("No Web storage support!");
+            window.alert("No Web storage support!");
+          }
+        }
+
+        function load() {
+            const dataname=document.title+" Save Data"
+            const loadpage=localStorage.getItem(dataname);
+
+            if(loadpage!==null) {
+                console.log("Loading data");
+                window.location.href=loadpage;
+            } else {
+                console.log("No data");
+                window.alert("There is no save data.");
+            }
+        }
+
+        function del() {
+            const dataname=document.title+" Save Data"
+            const loadpage=localStorage.getItem(dataname);
+            const delpage=localStorage.removeItem(dataname);
+
+            if(loadpage!==null) {
+                console.log("Deleting data");
+                window.alert("Save deleted");
+                delpage;
+            } else {
+                console.log("No data");
+                window.alert("There is no save data.");
+            }
+        }
         
-        if (currentPage > 1) {
-            let newPage = currentPage - 1;
-            params.set('p', newPage);
-            window.location.search = params.toString();
-        } else {
-            console.log("Cannot Go Back.")
-        }
-    }
 
-    function save() {
-        let url=window.location.href;
-        const dataname=document.title+" Save Data"
-        const savepage=localStorage.setItem(dataname,url);
-
-        if(typeof (Storage)!=="undefined") {
-        console.log("Saving Data");
-        savepage;
-        window.alert("Page saved!");
-        } else {
-        console.log("No Web storage support!");
-        window.alert("No Web storage support!");
-        }
-    }
-
-    function load() {
-        const dataname=document.title+" Save Data"
-        const loadpage=localStorage.getItem(dataname);
-
-        if(loadpage!==null) {
-            console.log("Loading data");
-            window.location.href=loadpage;
-        } else {
-            console.log("No data");
-            window.alert("There is no save data.");
-        }
-    }
-
-    function del() {
-        const dataname=document.title+" Save Data"
-        const loadpage=localStorage.getItem(dataname);
-        const delpage=localStorage.removeItem(dataname);
-
-        if(loadpage!==null) {
-            console.log("Deleting data");
-            window.alert("Save deleted");
-            delpage;
-        } else {
-            console.log("No data");
-            window.alert("There is no save data.");
-        }
-    }
-
-async function renderPage(pages) {
+async function renderPage(pages, commentBoxes, commands) {
 
     console.log(`This website was made possible by the helping hand of Grant Gryczan, SeymourSchlong, and other helpful contributors!\n\nThank you to the inspiration of MSPFA to make all of this become reality.\n\nAnd thank you, dear readers, for getting us to where we are now!`)
 
@@ -245,6 +246,13 @@ async function renderPage(pages) {
 
     if (nextPage?.c === "") {
         nextPage.c = "==>"
+    } else if (nextPage?.c ==="Junice: Dream of angels.") {
+        nextPage.c = ""
+    }
+
+    if (pageNum == 261428) {
+        console.log('https://file.garden/ZXENUjtcLzaPWMyp/junicedream.png')
+        console.log("\n\nI hang suspended in the middle of paradox space.\n\nIm cold to the touch and my mind races with the screams of thousands who died due to my inability to save.\n\nJust as the dream demon warned me — The moons were doomed from the very start, and the breath of life has been stripped from its very core.\n\nI must guide the session anew and ensure their safety.\n\nThe Angels who keep the incipisphere turning look after me as I complete my mission... They prevent stagnation within this space that would bring about a rot to our new world.\n\nI bathe in the glorious light of Sheol, he will watch over us all and bring about judgement to those who wrong us.\n\nAlthough harm may come our way by hands of the unrighteous, he will smite them in his divinity and compensate us gloriously.\n\nOur suffering will not be in vain.\n\nI trust in you Sheol, though I fear for my life with you near.")
     }
 
     if (page.c === "") {
@@ -252,118 +260,34 @@ async function renderPage(pages) {
     }
 
     let pageBody = page.b
-    const addSpan = (parentId, content, isNode = false) => {
-    const span = document.createElement('span');
-    isNode ? span.append(content) : span.textContent = content;
-    document.getElementById(parentId).replaceChildren(span);
-};
+    const commandSpan = document.createElement('span');
+    const commandId = document.getElementById("command");
+    commandId.appendChild(commandSpan);
+    commandSpan.textContent = page.c;
 
-    addSpan("command", page.c);
-    addSpan("content", parseBBCode(pageBody), true);
+    /* Replacements */
+    if (!pageBody.includes("ʚʘ͜͡))❨")) {
+        console.log("No ʚʘ͜͡))❨, Sorry Junicefan");
+    } else {
+        console.log("ʚʘ͜͡))❨ FISH");
+        pageBody = page.b.replaceAll("ʚʘ͜͡))❨", `<span class="fish">ʚʘ͜͡))❨</span>`)
+    }
 
-    fish(pageBody);
+    const content = document.createElement('span');
+    const contentId = document.getElementById("content");
+    contentId.appendChild(content);
+    content.append(parseBBCode(pageBody));
 
     if(nextPage !== undefined) {
         const div = document.querySelector('.links');
         div.className = "links";
         div.append('> ');
         const link = document.createElement('a')
-        link.href = `prisounebound.php?p=${pageNum + 1}`
+        link.href = `prisounebound.html?p=${pageNum + 1}`
         link.textContent = nextPage.c;
         div.append(link);
     }
-
-    const gamelinks = document.querySelector('.gamelinks');
-    const startOver = Object.assign(document.createElement('a'), {
-        href: 'prisounebound.php?p=1',
-        textContent: 'Start Over'
-});
-    if (pageNum === 1) {
-        goBack.textContent = "";
-        gamelinks.append('');
-    } else {
-        gamelinks.append(' | ');
-        gamelinks.append(startOver);
-    }
-
-    commentIndicators();
-}
-
-function commentIndicators() {
-
-    const comments = document.querySelectorAll('.commentBox')
-    const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
-    const firstComment = comments[0]
-    const commentHeart = Object.assign(document.createElement('img'), {
-        src: 'https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/firstcomment.png',
-        className: 'commentHeart',
-        title: 'First Commentor!',
-        imageSmoothingEnabled: false
-    });
-        if (firstComment) {
-            firstComment.classList.add('firstComment');
-            const firstCommentInfo = document.querySelector('span.u');
-            firstCommentInfo.append(commentHeart);
-        }
-    const recentComment = comments[comments.length - 1]
-        if (recentComment) {
-            recentComment.classList.add('recent');
-        }
-
-    const postNumsId = document.querySelectorAll('span.postNum');
-    const form = document.getElementById('formArea');
-
-    postNumsId.forEach(post => {
-        post.addEventListener('click', () => {
-        form.value += `>>${post.textContent}\n`;
-        });
-    });
-
-    for (let i = 0; i < comments.length; i++) {
-        const commentBox = comments[i];
-        const commentContent = commentBox.querySelector('blockquote.postMessage');
-        const lines = commentContent.innerText.split("\n");
-        
-        lines.forEach(line => {
-            if (line.startsWith('>') && !line.startsWith('>>')) {
-                const greenSpan = document.createElement('span');
-                greenSpan.className = 'greentext';
-                greenSpan.textContent = line;
-                console.log(greenSpan)
-            } else {
-                return
-            }
-        });
-    }
-}
-
-let reloading;
-
-function checkReloading() {
-    if (window.location.hash=="#autoreload") {
-        reloading=setTimeout("window.location.reload();", 30000);
-        document.getElementById("reloadCB").checked=true;
-    }
-}
-
-function toggleAutoRefresh(cb) {
-    if (cb.checked) {
-        window.location.replace("#autoreload");
-        reloading=setTimeout("window.location.reload();", 30000);
-    } else {
-        window.location.replace("#");
-        clearTimeout(reloading);
-    }
-}
-
-function fish(pageBody) {  
-    if (!pageBody.includes("ʚʘ͜͡))❨")) {
-       console.log("No ʚʘ͜͡))❨, Sorry Junicefan");
-    } else {
-        console.log("ʚʘ͜͡))❨ FISH");
-        pageBody = page.b.replaceAll("ʚʘ͜͡))❨", `<span class="fish">ʚʘ͜͡))❨</span>`)
-    }
-
+  
     const fishSpans = document.querySelectorAll("span.fish");
     const fishSound = new Audio('https://file.garden/ZXENUjtcLzaPWMyp/Music/Fish%20Sound%20Effect.mp3')
 
@@ -372,18 +296,52 @@ function fish(pageBody) {
             fishSound.play();
         })
     }
+    comments(commentBoxes)
+
 }
-//Turnstile Captcha Client Side
-function handleSuccess(token) {
-        const submitButton = document.getElementById("commentSubmit");
-        if (token) {
-            submitButton.disabled = false;
-            console.log('Captcha Verified, token:', token);
+
+
+function comments(commentBoxes) {
+    
+    const comments = document.querySelectorAll('.commentBox')
+    const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
+    
+
+    for (let i = 0; i < comments.length; i++) {
+        const commentBox = comments[i];
+        const commentContent = commentBox.querySelector('blockquote.postMessage');
+        const lines = commentContent.innerText.split("\n");
+        commentContent.textContent = ''
+
+        for (let j = 0; j < lines.length; j++) {
+
+            const line = lines[j];
+            const replyId = line.slice(2).trim()
+
+            if (j != 0) {
+                commentContent.append(document.createElement('br'))
+            }
+
+            if (line.startsWith('>>') && postNums.includes(replyId)) {
+                const replyLink = document.createElement('a');
+                replyLink.className = 'quoteReply';
+                replyLink.href = `#p${replyId}`;
+                replyLink.append(line);
+                commentContent.append(replyLink);
+
+            } else if (line.startsWith('>')) {
+                const quoteText = document.createElement('span')
+                quoteText.className = 'greentext'
+                quoteText.textContent = line
+                quoteText.style.color = '#789922'
+                commentContent.append(quoteText)
+            } else {
+                commentContent.append(line)
+            }
+
+            const form = document.querySelector('textarea')
+            
         }
+
     }
-    document.addEventListener('DOMContentLoaded', () => {     
-      const widgetId = turnstile.render("#formSection", {
-          sitekey: "0x4AAAAAACCUZuarE0Z0TbdX",
-          callback: handleSuccess, 
-    });    
-});
+}
