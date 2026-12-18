@@ -105,9 +105,6 @@ function parseBBCode(code) {
     return e;
 }
 
-
-
-
 async function fetchData() {
 
     try {
@@ -314,6 +311,4 @@ async function renderPage(pages, commentBoxes, commands) {
             fishSound.play();
         })
     }
-    comments(commentBoxes)
-
 }
