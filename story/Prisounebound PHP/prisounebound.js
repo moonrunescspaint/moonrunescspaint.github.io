@@ -283,7 +283,7 @@ async function renderPage(pages, commentBoxes, commands) {
         div.className = "links";
         div.append('> ');
         const link = document.createElement('a')
-        link.href = `prisounebound.html?p=${pageNum + 1}`
+        link.href = `prisounebound.php?p=${pageNum + 1}`
         link.textContent = nextPage.c;
         div.append(link);
     }
@@ -298,50 +298,4 @@ async function renderPage(pages, commentBoxes, commands) {
     }
     comments(commentBoxes)
 
-}
-
-
-function comments(commentBoxes) {
-    
-    const comments = document.querySelectorAll('.commentBox')
-    const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
-    
-
-    for (let i = 0; i < comments.length; i++) {
-        const commentBox = comments[i];
-        const commentContent = commentBox.querySelector('blockquote.postMessage');
-        const lines = commentContent.innerText.split("\n");
-        commentContent.textContent = ''
-
-        for (let j = 0; j < lines.length; j++) {
-
-            const line = lines[j];
-            const replyId = line.slice(2).trim()
-
-            if (j != 0) {
-                commentContent.append(document.createElement('br'))
-            }
-
-            if (line.startsWith('>>') && postNums.includes(replyId)) {
-                const replyLink = document.createElement('a');
-                replyLink.className = 'quoteReply';
-                replyLink.href = `#p${replyId}`;
-                replyLink.append(line);
-                commentContent.append(replyLink);
-
-            } else if (line.startsWith('>')) {
-                const quoteText = document.createElement('span')
-                quoteText.className = 'greentext'
-                quoteText.textContent = line
-                quoteText.style.color = '#789922'
-                commentContent.append(quoteText)
-            } else {
-                commentContent.append(line)
-            }
-
-            const form = document.querySelector('textarea')
-            
-        }
-
-    }
 }
