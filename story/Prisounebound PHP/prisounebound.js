@@ -150,6 +150,24 @@ const gamelinks = document.getElementById('gamelinks');
             window.location = `PBLog.html`
         }
 
+        document.addEventListener('keydown', function(event) {
+
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+
+            let currentPage = parseInt(params.get('p')) || 1;
+            
+            if (event.key === 'ArrowRight') {
+                let newPage = currentPage + 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            } else if (event.key === 'ArrowLeft' && currentPage != 1){
+                let newPage = currentPage - 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            }
+        });
+
         function goBack() {
             const url = new URL(window.location.href);
             const params = new URLSearchParams(url.search);
