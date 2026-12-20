@@ -11,6 +11,16 @@
             "t": "SPACE DAYS"
         },
         {
+            "a": "https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/YTYFCover.png",
+            "l": "/story/YTYF/YTYF.html?p=1",
+            "t": "Yttris Teaches You Fencing"
+        },
+        {
+            "a": "https://file.garden/abloLufIZHCB7Pwv/MassAppealFINAL.png",
+            "l": "/story/Mass Appeal/MassAppeal.html?p=1",
+            "t": "Mass Appeal"
+        },
+        {
             "a": "https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/Glass%20Mind/cover.jpeg",
             "l": "/story/Glass Mind/glassmind.html?p=1",
             "w": "This story is 18+ and not suitable for Minors. Do not read if you are under the age of 18.",
@@ -20,11 +30,6 @@
             "a": "https://file.garden/ZTU5YzUz82Z8Yy3I/Hearts%20and%20Minds/%5BA%5D%20Covers/Cover%202.png",
             "l": "/story/HeartsandMinds/heartsandminds.html?p=1",
             "t": "Hearts & Minds"
-        },
-        {
-            "a": "https://file.garden/abloLufIZHCB7Pwv/MassAppealFINAL.png",
-            "l": "/story/Mass Appeal/MassAppeal.html?p=1",
-            "t": "Mass Appeal"
         }
     ],
 
@@ -43,6 +48,11 @@
             "t": ">> Prisounebound and Space Days on CSPA ONLY (17DEC2026)",
             "i": "https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/BANNER.gif",
             "c": "As of 17DEC2026 Prisounebound and Space Days are now exclusively hosted here on CSPA.\n\nWith our main stories now being hosted exclusively on this website — We will be dedicating more time and energy to keep the upkeep of this website so that it is no longer exclusively a mirror website.\n\nOther things we are looking to impliment is a working comment system, an AMA section for your most burning questions, RSS, and a very ambitious forum page for CSPA readers.\n\nWe look forward to dedicating our time and effort to continue our story. Thank you!\n\n-Moonrunes"
+        },
+        {
+            "t": ">> Our first Dedicated Update & Added Yttris Teaches You Fencing (19DEC2026)",
+            "i": "https://file.garden/ZXENUjtcLzaPWMyp/website%20stuff/BANNER.gif",
+            "c": "As of today, we now begin our journey of updating Prisounebound and Space Days exclusively on CSPA. We have also added Yttris Teaches You Fencing! Now that we have it on CSPA I can dedicate more time to this side project too. Have fun reading, and be on the lookout for more updates!\n\n- Moonrunes"
         }
     ]
 }

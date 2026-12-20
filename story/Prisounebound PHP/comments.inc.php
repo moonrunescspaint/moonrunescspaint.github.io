@@ -4,28 +4,32 @@ function setComments($conn) {
 
     if (isset($_POST['commentSubmit'])) {
         
-        $disallowedUsers = [
-            "Moonrunes", 
-            "moonrunes", 
-            "Tridesert", 
-            "tridesert"
-            ];
-        
         if (empty($uid = $_POST['uid'])) {
-
+            
             $uid = 'Anonymous';
-
-        } else if (in_array($uid, $disallowedUsers)) {
-
-            echo "<div class='errorMessage'>";
-            echo "You can't use our names.";
-            echo "</div>";
-            return;
 
         } else {
 
-            $uid = filter_var($uid, FILTER_SANITIZE_STRING);
-            
+            $leetSpeech = strtr(strtolower($uid), [
+                '0' => 'o',
+                '1' => 'i',
+                '3' => 'e',
+                '4' => 'a',
+                '5' => 's',
+                '7' => 't',
+                '@' => 'a',
+                '$' => 's'
+            ]);
+
+            $userRegex = preg_replace('/[^a-z]/', '', $leetSpeech);
+
+            if (preg_match('/moonrunes|tridesert/i', $userRegex)) {
+                echo "<div class='errorMessage'>You can't use our names.</div>";
+                return;
+            }
+
+            $uid = htmlspecialchars($uid, ENT_QUOTES, 'UTF-8');
+
         }
 
         $colorCode = '';
@@ -35,7 +39,7 @@ function setComments($conn) {
         } else if (str_contains($colorCode, '#')){
             $colorCode = str_replace('#', '', $colorCode);
         } else {
-            $colorCode = filter_var($colorCode, FILTER_SANITIZE_STRING);
+            $colorCode = filter_var($colorCode, ENT_QUOTES, 'UTF-8');
         }
 
         $date = $_POST['date'];
@@ -49,7 +53,7 @@ function setComments($conn) {
 
         } else {
 
-        $message = filter_var($message, FILTER_SANITIZE_STRING);
+        $message = filter_var($message, ENT_QUOTES, 'UTF-8');
 
         }
 
@@ -61,6 +65,7 @@ function setComments($conn) {
 }
 
 function getComments($conn) {
+
     $sql = "SELECT * FROM comments";
     $result = $conn->query($sql);
 

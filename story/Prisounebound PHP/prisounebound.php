@@ -90,6 +90,7 @@
     <button id='info'>Click for Information</button>
     </div>
     
+    
     <!-- Comment Section || getComments  -->
     <div id='commentSection'>
       <?php

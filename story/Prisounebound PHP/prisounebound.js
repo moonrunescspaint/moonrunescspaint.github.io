@@ -129,120 +129,120 @@ async function fetchData() {
 
 const gamelinks = document.getElementById('gamelinks');
 
-        gamelinks.addEventListener('click', function(link) {
-            if(link.target.id=='savegame') {
-                save();
-            } else if(link.target.id=='loadgame') {
-                load();
-            } else if(link.target.id=='deletegame') {
-                del();
-            } else if(link.target.id=='goBack') {
-                goBack();
-            } else if(link.target.id=='storyLog') {
-                storyLog();
-            }
-        });
+gamelinks.addEventListener('click', function(link) {
+    if(link.target.id=='savegame') {
+        save();
+    } else if(link.target.id=='loadgame') {
+        load();
+    } else if(link.target.id=='deletegame') {
+        del();
+    } else if(link.target.id=='goBack') {
+        goBack();
+    } else if(link.target.id=='storyLog') {
+        storyLog();
+    }
+});
+
+function storyLog() {
+    window.location = `PBLog.html`
+}
+
+document.addEventListener('keydown', function(event) {
+
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
+
+    let currentPage = parseInt(params.get('p')) || 1;
+    
+    if (event.key === 'ArrowRight') {
+        let newPage = currentPage + 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    } else if (event.key === 'ArrowLeft' && currentPage != 1){
+        let newPage = currentPage - 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    }
+});
+
+function goBack() {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
+
+    let currentPage = parseInt(params.get('p')) || 1;
+    
+    if (currentPage > 1) {
+        let newPage = currentPage - 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    } else {
+        console.log("Cannot Go Back.")
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
+
+    let currentPage = parseInt(params.get('p')) || 1;
+    
+    if (event.key === 'ArrowRight') {
+        let newPage = currentPage + 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    } else if (event.key === 'ArrowLeft' && currentPage != 1){
+        let newPage = currentPage - 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    }
+});
+
+function save() {
+    let url=window.location.href;
+    const dataname=document.title+" Save Data"
+    const savepage=localStorage.setItem(dataname,url);
+
+    if(typeof (Storage)!=="undefined") {
+    console.log("Saving Data");
+    savepage;
+    window.alert("Page saved!");
+    } else {
+    console.log("No Web storage support!");
+    window.alert("No Web storage support!");
+    }
+}
+
+function load() {
+    const dataname=document.title+" Save Data"
+    const loadpage=localStorage.getItem(dataname);
+
+    if(loadpage!==null) {
+        console.log("Loading data");
+        window.location.href=loadpage;
+    } else {
+        console.log("No data");
+        window.alert("There is no save data.");
+    }
+}
+
+function del() {
+    const dataname=document.title+" Save Data"
+    const loadpage=localStorage.getItem(dataname);
+    const delpage=localStorage.removeItem(dataname);
+
+    if(loadpage!==null) {
+        console.log("Deleting data");
+        window.alert("Save deleted");
+        delpage;
+    } else {
+        console.log("No data");
+        window.alert("There is no save data.");
+    }
+}
         
-        function storyLog() {
-            window.location = `PBLog.html`
-        }
 
-        document.addEventListener('keydown', function(event) {
-
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
-
-            let currentPage = parseInt(params.get('p')) || 1;
-            
-            if (event.key === 'ArrowRight') {
-                let newPage = currentPage + 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            } else if (event.key === 'ArrowLeft' && currentPage != 1){
-                let newPage = currentPage - 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            }
-        });
-
-        function goBack() {
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
-
-            let currentPage = parseInt(params.get('p')) || 1;
-            
-            if (currentPage > 1) {
-                let newPage = currentPage - 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            } else {
-                console.log("Cannot Go Back.")
-            }
-        }
-
-        document.addEventListener('keydown', function(event) {
-
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
-
-            let currentPage = parseInt(params.get('p')) || 1;
-            
-            if (event.key === 'ArrowRight') {
-                let newPage = currentPage + 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            } else if (event.key === 'ArrowLeft' && currentPage != 1){
-                let newPage = currentPage - 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            }
-        });
-
-        function save() {
-          let url=window.location.href;
-          const dataname=document.title+" Save Data"
-          const savepage=localStorage.setItem(dataname,url);
-
-          if(typeof (Storage)!=="undefined") {
-            console.log("Saving Data");
-            savepage;
-            window.alert("Page saved!");
-          } else {
-            console.log("No Web storage support!");
-            window.alert("No Web storage support!");
-          }
-        }
-
-        function load() {
-            const dataname=document.title+" Save Data"
-            const loadpage=localStorage.getItem(dataname);
-
-            if(loadpage!==null) {
-                console.log("Loading data");
-                window.location.href=loadpage;
-            } else {
-                console.log("No data");
-                window.alert("There is no save data.");
-            }
-        }
-
-        function del() {
-            const dataname=document.title+" Save Data"
-            const loadpage=localStorage.getItem(dataname);
-            const delpage=localStorage.removeItem(dataname);
-
-            if(loadpage!==null) {
-                console.log("Deleting data");
-                window.alert("Save deleted");
-                delpage;
-            } else {
-                console.log("No data");
-                window.alert("There is no save data.");
-            }
-        }
-        
-
-async function renderPage(pages, commentBoxes, commands) {
+async function renderPage(pages) {
 
     console.log(`This website was made possible by the helping hand of Grant Gryczan, SeymourSchlong, and other helpful contributors!\n\nThank you to the inspiration of MSPFA to make all of this become reality.\n\nAnd thank you, dear readers, for getting us to where we are now!`)
 
@@ -261,13 +261,6 @@ async function renderPage(pages, commentBoxes, commands) {
 
     if (nextPage?.c === "") {
         nextPage.c = "==>"
-    } else if (nextPage?.c ==="Junice: Dream of angels.") {
-        nextPage.c = ""
-    }
-
-    if (pageNum == 261428) {
-        console.log('https://file.garden/ZXENUjtcLzaPWMyp/junicedream.png')
-        console.log("\n\nI hang suspended in the middle of paradox space.\n\nIm cold to the touch and my mind races with the screams of thousands who died due to my inability to save.\n\nJust as the dream demon warned me — The moons were doomed from the very start, and the breath of life has been stripped from its very core.\n\nI must guide the session anew and ensure their safety.\n\nThe Angels who keep the incipisphere turning look after me as I complete my mission... They prevent stagnation within this space that would bring about a rot to our new world.\n\nI bathe in the glorious light of Sheol, he will watch over us all and bring about judgement to those who wrong us.\n\nAlthough harm may come our way by hands of the unrighteous, he will smite them in his divinity and compensate us gloriously.\n\nOur suffering will not be in vain.\n\nI trust in you Sheol, though I fear for my life with you near.")
     }
 
     if (page.c === "") {

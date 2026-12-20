@@ -165,24 +165,6 @@ const gamelinks = document.getElementById('gamelinks');
             }
         }
 
-        document.addEventListener('keydown', function(event) {
-
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
-
-            let currentPage = parseInt(params.get('p')) || 1;
-            
-            if (event.key === 'ArrowRight') {
-                let newPage = currentPage + 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            } else if (event.key === 'ArrowLeft' && currentPage != 1){
-                let newPage = currentPage - 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            }
-        });
-
         function save() {
           let url=window.location.href;
           const dataname=document.title+" Save Data"
@@ -246,13 +228,6 @@ async function renderPage(pages, commentBoxes, commands) {
 
     if (nextPage?.c === "") {
         nextPage.c = "==>"
-    } else if (nextPage?.c ==="Junice: Dream of angels.") {
-        nextPage.c = ""
-    }
-
-    if (pageNum == 261428) {
-        console.log('https://file.garden/ZXENUjtcLzaPWMyp/junicedream.png')
-        console.log("\n\nI hang suspended in the middle of paradox space.\n\nIm cold to the touch and my mind races with the screams of thousands who died due to my inability to save.\n\nJust as the dream demon warned me — The moons were doomed from the very start, and the breath of life has been stripped from its very core.\n\nI must guide the session anew and ensure their safety.\n\nThe Angels who keep the incipisphere turning look after me as I complete my mission... They prevent stagnation within this space that would bring about a rot to our new world.\n\nI bathe in the glorious light of Sheol, he will watch over us all and bring about judgement to those who wrong us.\n\nAlthough harm may come our way by hands of the unrighteous, he will smite them in his divinity and compensate us gloriously.\n\nOur suffering will not be in vain.\n\nI trust in you Sheol, though I fear for my life with you near.")
     }
 
     if (page.c === "") {
@@ -296,12 +271,29 @@ async function renderPage(pages, commentBoxes, commands) {
             fishSound.play();
         })
     }
-    comments(commentBoxes)
+
+    document.addEventListener('keydown', function(event) {
+
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+
+            let currentPage = parseInt(params.get('p')) || 1;
+            
+            if (event.key === 'ArrowRight' && currentPage < pages.length) {
+                let newPage = currentPage + 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            } else if (event.key === 'ArrowLeft' && currentPage != 1){
+                let newPage = currentPage - 1;
+                params.set('p', newPage);
+                window.location.search = params.toString();
+            }
+        });
 
 }
 
 
-function comments(commentBoxes) {
+/*function comments(commentBoxes) {
     
     const comments = document.querySelectorAll('.commentBox')
     const postNums = [...document.querySelectorAll('span.postNum')].map(span => span.textContent);
@@ -343,5 +335,4 @@ function comments(commentBoxes) {
             
         }
 
-    }
-}
+}*/

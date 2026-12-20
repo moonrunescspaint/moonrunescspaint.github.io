@@ -136,102 +136,101 @@ async function fetchData() {
 
 const gamelinks = document.getElementById('gamelinks');
 
-        gamelinks.addEventListener('click', function(link) {
-            if(link.target.id=='savegame') {
-                save();
-            } else if(link.target.id=='loadgame') {
-                load();
-            } else if(link.target.id=='deletegame') {
-                del();
-            } else if(link.target.id=='goBack') {
-                goBack();
-            } else if(link.target.id=='storyLog') {
-                storyLog();
-            }
-        });
-        
-        function storyLog() {
-            window.location = `MALog.html`
-        }
+gamelinks.addEventListener('click', function(link) {
+    if(link.target.id=='savegame') {
+        save();
+    } else if(link.target.id=='loadgame') {
+        load();
+    } else if(link.target.id=='deletegame') {
+        del();
+    } else if(link.target.id=='goBack') {
+        goBack();
+    } else if(link.target.id=='storyLog') {
+        storyLog();
+    }
+});
 
-        function goBack() {
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
+function storyLog() {
+    window.location = `MALog.html`
+}
 
-            let currentPage = parseInt(params.get('p')) || 1;
-            
-            if (currentPage > 1) {
-                let newPage = currentPage - 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            } else {
-                console.log("Cannot Go Back.")
-            }
-        }
+function goBack() {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
 
-        document.addEventListener('keydown', function(event) {
+    let currentPage = parseInt(params.get('p')) || 1;
+    
+    if (currentPage > 1) {
+        let newPage = currentPage - 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    } else {
+        console.log("Cannot Go Back.")
+    }
+}
 
-            const url = new URL(window.location.href);
-            const params = new URLSearchParams(url.search);
+document.addEventListener('keydown', function(event) {
 
-            let currentPage = parseInt(params.get('p')) || 1;
-            
-            if (event.key === 'ArrowRight') {
-                let newPage = currentPage + 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            } else if (event.key === 'ArrowLeft' && currentPage != 1){
-                let newPage = currentPage - 1;
-                params.set('p', newPage);
-                window.location.search = params.toString();
-            }
-        });
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
 
-        function save() {
-          let url=window.location.href;
-          const dataname=document.title+" Save Data"
-          const savepage=localStorage.setItem(dataname,url);
+    let currentPage = parseInt(params.get('p')) || 1;
+    
+    if (event.key === 'ArrowRight') {
+        let newPage = currentPage + 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    } else if (event.key === 'ArrowLeft' && currentPage != 1){
+        let newPage = currentPage - 1;
+        params.set('p', newPage);
+        window.location.search = params.toString();
+    }
+});
 
-          if(typeof (Storage)!=="undefined") {
-            console.log("Saving Data");
-            savepage;
-            window.alert("Page saved!");
-          } else {
-            console.log("No Web storage support!");
-            window.alert("No Web storage support!");
-          }
-        }
+function save() {
+    let url=window.location.href;
+    const dataname=document.title+" Save Data"
+    const savepage=localStorage.setItem(dataname,url);
 
-        function load() {
-            const dataname=document.title+" Save Data"
-            const loadpage=localStorage.getItem(dataname);
+    if(typeof (Storage)!=="undefined") {
+    console.log("Saving Data");
+    savepage;
+    window.alert("Page saved!");
+    } else {
+    console.log("No Web storage support!");
+    window.alert("No Web storage support!");
+    }
+}
 
-            if(loadpage!==null) {
-                console.log("Loading data");
-                window.location.href=loadpage;
-            } else {
-                console.log("No data");
-                window.alert("There is no save data.");
-            }
-        }
+function load() {
+    const dataname=document.title+" Save Data"
+    const loadpage=localStorage.getItem(dataname);
 
-        function del() {
-            const dataname=document.title+" Save Data"
-            const loadpage=localStorage.getItem(dataname);
-            const delpage=localStorage.removeItem(dataname);
+    if(loadpage!==null) {
+        console.log("Loading data");
+        window.location.href=loadpage;
+    } else {
+        console.log("No data");
+        window.alert("There is no save data.");
+    }
+}
 
-            if(loadpage!==null) {
-                console.log("Deleting data");
-                window.alert("Save deleted");
-                delpage;
-            } else {
-                console.log("No data");
-                window.alert("There is no save data.");
-            }
-        }
+function del() {
+    const dataname=document.title+" Save Data"
+    const loadpage=localStorage.getItem(dataname);
+    const delpage=localStorage.removeItem(dataname);
+
+    if(loadpage!==null) {
+        console.log("Deleting data");
+        window.alert("Save deleted");
+        delpage;
+    } else {
+        console.log("No data");
+        window.alert("There is no save data.");
+    }
+}
 
 async function renderPage(pages) {
-
 
     const magic = {};
     magic.magic = magic;
