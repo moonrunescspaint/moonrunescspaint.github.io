@@ -59,6 +59,28 @@ function setComments($conn) {
 
         $uniqid = round(microtime(true));
 
+        $config = require '/etc/prisounebound/turnstile.php';
+        $secretKey = $config['turnstile_secret'] ?? '';
+        $token = $_POST['cf-turnstile-response'] ?? '';
+
+        $ch = curl_init('https://cloudflare.com');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => http_build_query([
+                'secret'   => $secretKey,
+                'response' => $token,
+                'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+            ]),
+            CURLOPT_RETURNTRANSFER => true,
+        ]);
+        $result = json_decode(curl_exec($ch), true);
+        curl_close($ch);
+
+        if (empty($result['success'])) {
+            echo "<div class='errorMessage'>CAPTCHA verification failed.</div>";
+            return;
+        }
+
         $sql = "INSERT INTO comments (uid, date, message, uniqid, colorCode) VALUES ('$uid', '$date', '$message', $uniqid, '$colorCode')";
         $result = $conn->query($sql);
     }

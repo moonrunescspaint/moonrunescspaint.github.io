@@ -76,10 +76,11 @@
               <input type='hidden' name='date' value='".date('Y-m-d(D)H:i:s')."'>
               <input type='hidden' name='uniqid'>
               <textarea id='formArea' name='message'></textarea>
-              <div class=`cf-turnstile` data-sitekey=`0x4AAAAAACCUZuarE0Z0TbdX`>
+              <div class='cf-turnstile' data-sitekey='0x4AAAAAAHAjPR3er32nqz69'></div>
               </div>
               </form>";
         ?>
+        <script src='https://challenges.cloudflare.com/turnstile/v0/api.js' async defer></script>
   
       </div>
       <div class='commentCommandsHeader'>
