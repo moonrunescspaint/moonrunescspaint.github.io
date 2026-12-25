@@ -305,3 +305,19 @@ async function renderPage(pages) {
         })
     }
 }
+
+function postReply() {
+    document.addEventListener('click', function(event) {
+        const postNum = event.target.closest('.postNum');
+        if (!postNum) return;
+        
+        const formArea = document.querySelector('#formArea');
+        if (!formArea) return;
+
+        const replyId = postNum.textContent.trim();
+        formArea.value += `>>${replyId}\n`;
+        formArea.focus();
+    });
+}
+
+postReply();
