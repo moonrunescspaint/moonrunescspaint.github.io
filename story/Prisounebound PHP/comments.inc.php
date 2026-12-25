@@ -28,11 +28,9 @@ function setComments($conn) {
             }
         }
 
-        // Strict hex color validation (allows only 6 hex characters, no CSS/XSS injection)
         $rawColor = ltrim(trim($_POST['colorCode'] ?? ''), '#');
         $colorCode = preg_match('/^[0-9a-fA-F]{6}$/', $rawColor) ? $rawColor : '';
 
-        // Server-generated timestamp so users cannot fake dates
         $date = date('Y-m-d H:i:s');
         
         $message = trim($_POST['message'] ?? '');
@@ -43,6 +41,39 @@ function setComments($conn) {
             echo "</div>";
             return;
         }
+
+        $config = require '/etc/prisounebound/turnstile.php';
+        $secretKey = $config['turnstile_secret'] ?? '';
+        $token = $_POST['cf-turnstile-response'] ?? '';
+
+        if ($secretKey === '' || $token === '') {
+            echo "<div class='errorMessage'>CAPTCHA verification failed.</div>";
+            return;
+        }
+
+        $ch = curl_init('https://cloudflare.com');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => http_build_query([
+                'secret'   => $secretKey,
+                'response' => $token,
+                'remoteip' => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '',
+            ]),
+            CURLOPT_RETURNTRANSFER => true,
+        ]);
+        $verify = json_decode(curl_exec($ch), true);
+        curl_close($ch);
+
+        if (empty($verify['success'])) {
+            echo "<div class='errorMessage'>CAPTCHA verification failed. Please try again.</div>";
+            return;
+        }
+
+        $uniqid = round(microtime(true));
+        $stmt = $conn->prepare("INSERT INTO comments (uid, date, message, uniqid, colorCode) VALUES (?, ?, ?, ?, ?)");
+        $stmt->bind_param("sssss", $uid, $date, $message, $uniqid, $colorCode);
+        $stmt->execute();
+        $stmt->close();
     }
 }
 
