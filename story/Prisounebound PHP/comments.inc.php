@@ -99,45 +99,51 @@ function getComments($conn) {
 
         while ($row = $result->fetch_assoc()) {
 
-                $quoteReplyRegex = '/>>([0-9]+)/';
-                $processedText = preg_replace_callback($quoteReplyRegex, function ($matches) {
-                $referencedId = $matches[1];
-                $safeId = htmlspecialchars($referencedId);
-                    return '<a class="quotelink reply-link" href="#p' . $safeId . '">&gt;&gt;' . $safeId . '</a>';
-                }, $row['message']);
+            $escapedMessage = htmlspecialchars($row['message'] ?? '', ENT_QUOTES, 'UTF-8');
+            $quoteReplyRegex = '/&gt;&gt;([0-9]+)/';
+            $processedText = preg_replace_callback($quoteReplyRegex, function ($matches) {
+                $safeId = $matches[1];
+                return '<a class="quotelink reply-link" href="#p' . $safeId . '">&gt;&gt;' . $safeId . '</a>';
+            }, $escapedMessage);
 
-                $greenTextEmbed = '/^>(?!>)(?=\S)[^\r\n]*/m';
-                $processedText = preg_replace_callback($greenTextEmbed, function ($matches) {
-                $safeLine = htmlspecialchars($matches[0]);
-                    return '<span class="greentext">' . $safeLine . '</span>';
-                }, $processedText);
+            $greenTextEmbed = '/^&gt;(?!&gt;)(?=\S)[^\r\n]*/m';
+            $processedText = preg_replace_callback($greenTextEmbed, function ($matches) {
+                return '<span class="greentext">' . $matches[0] . '</span>';
+            }, $processedText);
 
-                echo "<div class='commentBox'>";
-                    echo "<div id=".$row['uniqid'].".postInfo>";
-                        echo "<div class='username'>";
-                            echo "<span style='color: #".$row['colorCode']."'class='u'>";
-                                echo $row['uid'];
-                            echo "</span>";
+
+            $safeUniqid = htmlspecialchars($row['uniqid'] ?? '', ENT_QUOTES, 'UTF-8');
+            $safeUid    = htmlspecialchars($row['uid'] ?? 'Anonymous', ENT_QUOTES, 'UTF-8');
+            $safeDate   = htmlspecialchars($row['date'] ?? '', ENT_QUOTES, 'UTF-8');
+
+            $rawColor  = ltrim($row['colorCode'] ?? '', '#');
+            $safeColor = preg_match('/^[0-9a-fA-F]{6}$/', $rawColor) ? $rawColor : '000000';
+
+            echo "<div class='commentBox'>";
+                echo "<div id='{$safeUniqid}.postInfo'>";
+                    echo "<div class='username'>";
+                        echo "<span style='color: #{$safeColor};' class='u'>";
+                            echo $safeUid;
+                        echo "</span>";
                     echo "</div>";
                     echo "<div class='commentDate'>";
-                        echo $row['date'];
+                        echo $safeDate;
                     echo "</div>";
-                    echo "<div class='uniqid' id='p".$row['uniqid']."'>";
+                    echo "<div class='uniqid' id='p{$safeUniqid}'>";
                     echo "</div>";
                     echo "<span class='usersComment'>";
                         echo 'No.';
                     echo "</span>";    
                     echo "<span class='postNum' title='Reply to this post'>";
-                        echo $row['uniqid'];
+                        echo $safeUniqid;
                     echo "</span>";
-                    echo "</a>";
-                    echo "</div>";
-                    echo "<div class='commentContent'>";
-                        echo "<blockquote class='postMessage'>";
-                            echo nl2br($processedText);
-                        echo "</blockquote>";
-                    echo "</div>";
                 echo "</div>";
+                echo "<div class='commentContent'>";
+                    echo "<blockquote class='postMessage'>";
+                        echo nl2br($processedText);
+                    echo "</blockquote>";
+                echo "</div>";
+            echo "</div>";
         }
     }
 }

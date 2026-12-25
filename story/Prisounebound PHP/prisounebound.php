@@ -49,82 +49,81 @@
             <div class='gamelinks'><a href="javascript:void(0)" id="goBack" onclick="goBack()" href="javascript:void(0);">Go Back</a> | <a href="javascript:void(0)" id="savegame" onclick="save()" href="javascript:void(0);">Save Game</a> | <a href="javascript:void(0)" id="loadgame" onclick="load()" href="javascript:void(0);">Load Game</a> | <a href="javascript:void(0)" id="deletegame" onclick="del()" href="javascript:void(0);">Delete Game</a> | <a href="javascript:void(0)" id="storyLog" onclick="storyLog()" href="javascript:void(0);">Story Log</a> </div>       
         </div>
       </div>
-    </div>
-    
-    <!-- Google Adsense  -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4190910180759514"
-    crossorigin="anonymous"></script>
-    <ins class="adsbygoogle"
-    style="display:flex;width:728px;height:90px"
-    data-ad-client="ca-pub-4190910180759514"
-    data-ad-slot="6812025820"></ins>
-    <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>
-    
-    <hr>
+          <!-- Google Adsense  -->
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4190910180759514"
+      crossorigin="anonymous"></script>
+      <ins class="adsbygoogle"
+      style="display:flex;width:728px;height:90px"
+      data-ad-client="ca-pub-4190910180759514"
+      data-ad-slot="6812025820"></ins>
+      <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>
+      
+      <hr>
 
-    <!-- Comment Section -->
-    <div id='commentHead'>
-      <span id='commentHeader'>/psb/ - Prisounebound</span>
+      <!-- Comment Section -->
+      <div id='commentHead'>
+        <span id='commentHeader'>/psb/ - Prisounebound</span>
+      
+        <!-- Form Submission || Set Comments to Database -->
+        <div id='formSection'>
+          
+          <?php
+            echo "<form method='POST' action='".setComments($conn)."'>
+                <input type='textarea' name='uid' placeholder='Anonymous' value=''> <br>
+                <input type='textarea' name='colorCode' placeholder='Color Hex Code (Optional)' value=''> <button type='submit' id='commentSubmit' name='commentSubmit'>Post</button>
+                <input type='hidden' name='date' value='".date('Y-m-d(D)H:i:s')."'>
+                <input type='hidden' name='uniqid'>
+                <textarea id='formArea' name='message'></textarea>
+                <div class='cf-turnstile' data-sitekey='0x4AAAAAAHAjPR3er32nqz69'></div>
+                </div>
+                </form>";
+          ?>
+          <script src='https://challenges.cloudflare.com/turnstile/v0/api.js' async defer></script>
     
-      <!-- Form Submission || Set Comments to Database -->
-      <div id='formSection'>
-        
-        <?php
-          echo "<form method='POST' action='".setComments($conn)."'>
-              <input type='textarea' name='uid' placeholder='Anonymous' value=''> <br>
-              <input type='textarea' name='colorCode' placeholder='Color Hex Code (Optional)' value=''> <button type='submit' id='commentSubmit' name='commentSubmit'>Post</button>
-              <input type='hidden' name='date' value='".date('Y-m-d(D)H:i:s')."'>
-              <input type='hidden' name='uniqid'>
-              <textarea id='formArea' name='message'></textarea>
-              <div class='cf-turnstile' data-sitekey='0x4AAAAAAHAjPR3er32nqz69'></div>
-              </div>
-              </form>";
-        ?>
-        <script src='https://challenges.cloudflare.com/turnstile/v0/api.js' async defer></script>
-  
+        </div>
+        <div class='commentCommandsHeader'>
+        <hr>
+        <span class='commentCommands'>[<a class='footerCommands' href="javascript: document.body.scrollIntoView(false);">Bottom</a>] [<button class='update' onclick="location.reload();">Update</button>]</span>
+        <hr>
       </div>
-      <div class='commentCommandsHeader'>
-      <hr>
-      <span class='commentCommands'>[<a class='footerCommands' href="javascript: document.body.scrollIntoView(false);">Bottom</a>] [<button class='update' onclick="location.reload();">Update</button>]</span>
-      <hr>
-    </div>
-    <button id='info'>Click for Information</button>
-    </div>
-    
-    
-    <!-- Comment Section || getComments  -->
-    <div id='commentSection'>
-      <?php
-      getComments($conn);
-      ?>
-    </div>
+      <button id='info'>Click for Information</button>
+      </div>
+      
+      
+      <!-- Comment Section || getComments  -->
+      <div id='commentSection'>
+        <?php
+        getComments($conn);
+        ?>
+      </div>
 
-    <div class='commentFooter'>
-      <hr>
-      <span class='commentCommands'>[<a class='footerCommands' href='#commentHead'>Top</a>] [<button class='update' onclick="location.reload();">Update</button>]</span>
-      <span class='bottomReply'>[<a class='footerCommands' href='#formArea'>Post a Reply</a>]</span>
-      <hr>
-      <span class='commentCommands'>Style: <select id='styleSelect'>
-        <option value='Neorxleas'>Neorxleas</option>
-        <option value='Neorxleas B'>Neorxleas B</option>
-        <option value='Classic'>Classic</option>
-        <option value='CRuS'>CRuS</option>
-      </select></span>
-    </div>
-    
-  <script>
-    
-        const infoButton = document.getElementById('info')
-        infoButton.addEventListener('click', () => {
-            window.alert(`Welcome to the alpha version of CSPA's comment system! Please read the Rules page before posting.\n 
+      <div class='commentFooter'>
+        <hr>
+        <span class='commentCommands'>[<a class='footerCommands' href='#commentHead'>Top</a>] [<button class='update' onclick="location.reload();">Update</button>]</span>
+        <span class='bottomReply'>[<a class='footerCommands' href='#formArea'>Post a Reply</a>]</span>
+        <hr>
+        <span class='commentCommands'>Style: <select id='styleSelect'>
+          <option value='Neorxleas'>Neorxleas</option>
+          <option value='Neorxleas B'>Neorxleas B</option>
+          <option value='Classic'>Classic</option>
+          <option value='CRuS'>CRuS</option>
+        </select></span>
+      </div>
+      
+    <script>
+      
+          const infoButton = document.getElementById('info')
+          infoButton.addEventListener('click', () => {
+              window.alert(`Welcome to the alpha version of CSPA's comment system! Please read the Rules page before posting.\n 
 
-            This comment system is made entirely from scratch and is still a work in progress, and will be improved upon overtime.\n\n\ 
-            List of planned features:\n\n\ 
-            -Working reply system\n\ 
-            -Floating comment form\n\n\
-            `)
-        });
-  </script>
+              This comment system is made entirely from scratch and is still a work in progress, and will be improved upon overtime.\n\n\ 
+              List of planned features:\n\n\ 
+              -Working reply system\n\ 
+              -Floating comment form\n\n\
+              `)
+          });
+    </script>
+    </div>
   <script src ='prisounebound.js'></script>    
   </body>
 </html>
