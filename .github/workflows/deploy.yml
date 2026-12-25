@@ -19,9 +19,9 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           envs: TURNSTILE_SECRET_KEY
           script: |
-            cd /var/www/moonrunescspaint.github.io
-            git pull origin master
-            sudo chown -R www-data:www-data /var/www/moonrunescspaint.github.io
+            cd /var/www/64.225.55.188/moonrunescspaint.github.io
+            sudo git pull origin master
+            sudo chown -R www-data:www-data /var/www/64.225.55.188/moonrunescspaint.github.io
             sudo mkdir -p /etc/prisounebound
             printf "<?php\nreturn ['turnstile_secret' => '%s'];\n" "$TURNSTILE_SECRET_KEY" | sudo tee /etc/prisounebound/turnstile.php > /dev/null
             sudo chown root:www-data /etc/prisounebound/turnstile.php
