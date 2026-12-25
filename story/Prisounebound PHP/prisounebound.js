@@ -180,14 +180,14 @@ function goBack() {
     }
 }
 
-document.addEventListener('keydown', function(event) {
+    document.addEventListener('keydown', function(event) {
 
     const url = new URL(window.location.href);
     const params = new URLSearchParams(url.search);
 
     let currentPage = parseInt(params.get('p')) || 1;
     
-    if (event.key === 'ArrowRight') {
+    if (event.key === 'ArrowRight' && currentPage < pages.length) {
         let newPage = currentPage + 1;
         params.set('p', newPage);
         window.location.search = params.toString();
