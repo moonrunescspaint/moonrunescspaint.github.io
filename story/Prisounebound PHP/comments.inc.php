@@ -51,7 +51,7 @@ function setComments($conn) {
             return;
         }
 
-        $ch = curl_init('https://cloudflare.com');
+        $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => http_build_query([
