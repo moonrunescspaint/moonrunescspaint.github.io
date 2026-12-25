@@ -3,7 +3,7 @@ name: Deploy to DigitalOcean
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
@@ -20,7 +20,7 @@ jobs:
           envs: TURNSTILE_SECRET_KEY
           script: |
             cd /var/www/64.225.55.188/moonrunescspaint.github.io
-            sudo git pull origin main
+            sudo git pull origin master
             sudo chown -R www-data:www-data /var/www/64.225.55.188/moonrunescspaint.github.io
             sudo mkdir -p /etc/prisounebound
             printf "<?php\nreturn ['turnstile_secret' => '%s'];\n" "$TURNSTILE_SECRET_KEY" | sudo tee /etc/prisounebound/turnstile.php > /dev/null
