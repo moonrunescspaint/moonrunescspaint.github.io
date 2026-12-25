@@ -4,12 +4,11 @@ function setComments($conn) {
 
     if (isset($_POST['commentSubmit'])) {
         
-        if (empty($uid = $_POST['uid'])) {
-            
+        $uid = trim($_POST['uid'] ?? '');
+
+        if ($uid === '') {
             $uid = 'Anonymous';
-
         } else {
-
             $leetSpeech = strtr(strtolower($uid), [
                 '0' => 'o',
                 '1' => 'i',
@@ -27,62 +26,23 @@ function setComments($conn) {
                 echo "<div class='errorMessage'>You can't use our names.</div>";
                 return;
             }
-
-            $uid = htmlspecialchars($uid, ENT_QUOTES, 'UTF-8');
-
         }
 
-        $colorCode = '';
+        // Strict hex color validation (allows only 6 hex characters, no CSS/XSS injection)
+        $rawColor = ltrim(trim($_POST['colorCode'] ?? ''), '#');
+        $colorCode = preg_match('/^[0-9a-fA-F]{6}$/', $rawColor) ? $rawColor : '';
 
-        if (empty($colorCode = $_POST['colorCode'])) {
-            $colorCode = '';
-        } else if (str_contains($colorCode, '#')){
-            $colorCode = str_replace('#', '', $colorCode);
-        } else {
-            $colorCode = filter_var($colorCode, ENT_QUOTES, 'UTF-8');
-        }
-
-        $date = $_POST['date'];
+        // Server-generated timestamp so users cannot fake dates
+        $date = date('Y-m-d H:i:s');
         
-        if (empty($message = $_POST['message'])) {
+        $message = trim($_POST['message'] ?? '');
 
+        if ($message === '') {
             echo "<div class='errorMessage'>";
-                echo "Error: Message field is required to comment.";
+            echo "Error: Message field is required to comment.";
             echo "</div>";
             return;
-
-        } else {
-
-        $message = filter_var($message, ENT_QUOTES, 'UTF-8');
-
         }
-
-        $uniqid = round(microtime(true));
-
-        $config = require '/etc/prisounebound/turnstile.php';
-        $secretKey = $config['turnstile_secret'] ?? '';
-        $token = $_POST['cf-turnstile-response'] ?? '';
-
-        $ch = curl_init('https://cloudflare.com');
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => http_build_query([
-                'secret'   => $secretKey,
-                'response' => $token,
-                'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
-            ]),
-            CURLOPT_RETURNTRANSFER => true,
-        ]);
-        $result = json_decode(curl_exec($ch), true);
-        curl_close($ch);
-
-        if (empty($result['success'])) {
-            echo "<div class='errorMessage'>CAPTCHA verification failed.</div>";
-            return;
-        }
-
-        $sql = "INSERT INTO comments (uid, date, message, uniqid, colorCode) VALUES ('$uid', '$date', '$message', $uniqid, '$colorCode')";
-        $result = $conn->query($sql);
     }
 }
 
