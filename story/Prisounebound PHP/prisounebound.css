@@ -39,6 +39,7 @@ div.titlecard {
   background-color: black;
   display: flex;
   justify-content: center;
+  max-width: 940px;
 }
 
 hr {
