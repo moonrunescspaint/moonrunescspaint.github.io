@@ -124,6 +124,40 @@
           });
     </script>
     </div>
-  <script src ='prisounebound.js'></script>    
+  <script src ='prisounebound.js'></script>
+  <script>
+    function postReply() {
+      document.addEventListener('click', function(event) {
+          const postNum = event.target.closest('.postNum');
+          if (!postNum) return;
+          
+          const formArea = document.querySelector('#formArea');
+          if (!formArea) return;
+
+          const replyId = postNum.textContent.trim();
+          formArea.value += `>>${replyId}\n`;
+          formArea.focus();
+      });
+    }
+    postReply();
+
+    document.addEventListener('keydown', function(event) {
+
+      const url = new URL(window.location.href);
+      const params = new URLSearchParams(url.search);
+
+      let currentPage = parseInt(params.get('p')) || 1;
+      
+        if (event.key === 'ArrowRight') {
+            let newPage = currentPage + 1;
+            params.set('p', newPage);
+            window.location.search = params.toString();
+        } else if (event.key === 'ArrowLeft' && currentPage != 1){
+            let newPage = currentPage - 1;
+            params.set('p', newPage);
+            window.location.search = params.toString();
+        }
+    });
+  </script>
   </body>
 </html>
