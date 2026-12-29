@@ -115,9 +115,10 @@ async function fetchData() {
             throw new Error("Error Lol");
         }
         const searchParams = new URLSearchParams(window.location.search);
-        const pageNum = searchParams.get('p');
+        const pageNum = Number(searchParams.get('p')) || 1;
         const story = await response.json();
         const pages = story.p
+        hotkeys(pages);
         renderPage(pages);
 
     }
@@ -127,7 +128,7 @@ async function fetchData() {
 
 }
 
-const gamelinks = document.getElementById('gamelinks');
+const gamelinks = document.querySelector('.gamelinks');
 
 gamelinks.addEventListener('click', function(link) {
     if(link.target.id=='savegame') {
@@ -162,23 +163,6 @@ function goBack() {
     }
 }
 
-    document.addEventListener('keydown', function(event) {
-
-    const url = new URL(window.location.href);
-    const params = new URLSearchParams(url.search);
-
-    let currentPage = parseInt(params.get('p')) || 1;
-    
-    if (event.key === 'ArrowRight' && currentPage < pages.length) {
-        let newPage = currentPage + 1;
-        params.set('p', newPage);
-        window.location.search = params.toString();
-    } else if (event.key === 'ArrowLeft' && currentPage != 1){
-        let newPage = currentPage - 1;
-        params.set('p', newPage);
-        window.location.search = params.toString();
-    }
-});
 
 function save() {
     let url=window.location.href;
@@ -287,3 +271,39 @@ async function renderPage(pages) {
         })
     }
 }
+
+function postReply() {
+    document.addEventListener('click', function(event) {
+        const postNum = event.target.closest('.postNum');
+        if (!postNum) return;
+        
+        const formArea = document.querySelector('#formArea');
+        if (!formArea) return;
+
+        const replyId = postNum.textContent.trim();
+        formArea.value += `>>${replyId}\n`;
+        formArea.focus();
+    });
+}
+postReply();
+
+function hotkeys(pages) {
+
+    document.addEventListener('keydown', function(event) {
+        if (event.target.matches('input, textarea')) return;
+
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+        let currentPage = parseInt(params.get('p')) || 1;
+
+        if (event.key === 'ArrowRight' && currentPage < pages) {
+            params.set('p', currentPage + 1);
+            window.location.search = params.toString();
+        } else if (event.key === 'ArrowLeft' && currentPage > 1) {
+            params.set('p', currentPage - 1);
+            window.location.search = params.toString();
+        }
+    });
+}
+
+hotkeys();

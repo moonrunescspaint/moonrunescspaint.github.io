@@ -46,7 +46,13 @@
             <div class="links"></div>
             <br>
             <br>
-            <div class='gamelinks'><a href="javascript:void(0)" id="goBack" onclick="goBack()" href="javascript:void(0);">Go Back</a> | <a href="javascript:void(0)" id="savegame" onclick="save()" href="javascript:void(0);">Save Game</a> | <a href="javascript:void(0)" id="loadgame" onclick="load()" href="javascript:void(0);">Load Game</a> | <a href="javascript:void(0)" id="deletegame" onclick="del()" href="javascript:void(0);">Delete Game</a> | <a href="javascript:void(0)" id="storyLog" onclick="storyLog()" href="javascript:void(0);">Story Log</a> </div>       
+            <div class='gamelinks'>
+              <a href="javascript:void(0)" id="goBack" onclick="goBack()" href="javascript:void(0);">Go Back</a> | 
+              <a href="javascript:void(0)" id="savegame" onclick="save()" href="javascript:void(0);">Save Game</a> | 
+              <a href="javascript:void(0)" id="loadgame" onclick="load()" href="javascript:void(0);">Load Game</a> | 
+              <a href="javascript:void(0)" id="deletegame" onclick="del()" href="javascript:void(0);">Delete Game</a> | 
+              <a href="javascript:void(0)" id="storyLog" onclick="storyLog()" href="javascript:void(0);">Story Log</a> 
+            </div>       
         </div>
       </div>
           <!-- Google Adsense  -->
@@ -125,39 +131,5 @@
     </script>
     </div>
   <script src ='prisounebound.js'></script>
-  <script>
-    function postReply() {
-      document.addEventListener('click', function(event) {
-          const postNum = event.target.closest('.postNum');
-          if (!postNum) return;
-          
-          const formArea = document.querySelector('#formArea');
-          if (!formArea) return;
-
-          const replyId = postNum.textContent.trim();
-          formArea.value += `>>${replyId}\n`;
-          formArea.focus();
-      });
-    }
-    postReply();
-
-    document.addEventListener('keydown', function(event) {
-
-      const url = new URL(window.location.href);
-      const params = new URLSearchParams(url.search);
-
-      let currentPage = parseInt(params.get('p')) || 1;
-      
-        if (event.key === 'ArrowRight') {
-            let newPage = currentPage + 1;
-            params.set('p', newPage);
-            window.location.search = params.toString();
-        } else if (event.key === 'ArrowLeft' && currentPage != 1){
-            let newPage = currentPage - 1;
-            params.set('p', newPage);
-            window.location.search = params.toString();
-        }
-    });
-  </script>
   </body>
 </html>
